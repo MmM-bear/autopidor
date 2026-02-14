@@ -1,0 +1,17 @@
+-- Функция Auto Puzzles
+local function autoPuzzlesFunction()
+    while autoPuzzles and guiEnabled do
+        wait(0.5)
+        
+        -- Поиск и решение пазлов
+        for _, puzzle in pairs(workspace:GetDescendants()) do
+            if puzzle.Name:find("Puzzle") or puzzle.Name:find("Button") then
+                -- Логика решения пазла (нужно адаптировать под конкретную игру)
+                if puzzle:IsA("BasePart") then
+                    -- Пример: клик по пазлу
+                    fireclickdetector(puzzle:FindFirstChildOfClass("ClickDetector"))
+                end
+            end
+        end
+    end
+end
